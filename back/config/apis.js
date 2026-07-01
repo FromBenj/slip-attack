@@ -37,7 +37,7 @@ export default function apiRoutes(app) {
             message: 'No files uploaded'
         });
         const questions = req.session?.questions;
-        if (!questions || !questions.current?.answer) return res.status(500).json({
+        if (!questions || !questions.current?.answer || !questions.current?.difficulty) return res.status(500).json({
             success: false,
             answer: null,
             message: "questions state is missing"
@@ -47,7 +47,7 @@ export default function apiRoutes(app) {
             req.session.lives--;
             if (req.session.lives <= 0) defeat = true;
         } else {
-            req.session.player.score++;
+            req.session.player.score += questions.current.difficulty;
             db.prepare("UPDATE players SET score = ? WHERE id = ?")
                 .run(req.session.player.score, req.session.player.id);
             await req.session.save();
@@ -93,7 +93,14 @@ export default function apiRoutes(app) {
         });
     });
 
-    app.post('/logout', (req, res) => {
+    app.get("/api/songs", async (req, res) => {
+        const stmt = db.prepare('SELECT * FROM songs');
+        const songs = stmt.all();
+
+        return res.json(songs);
+    })
+
+        app.post('/logout', (req, res) => {
         req.session.destroy((err) => {
             if (err) {
                 return res.status(500).json({

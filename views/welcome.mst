@@ -11,8 +11,13 @@
 </head>
 <body>
 <div id="welcome-page">
-    <div id="top-container"></div>
-    <div id="bottom-container">
+    <div class="d-flex justify-content-center align-items-center">
+        <div id="welcome-header">
+            <img id="header-attack-img" src="/images/website/logo-attack.png" alt="Attack de slips logo">
+            <img id="header-fries-img" src="/images/website/logo-fries.png" alt="Protège tes frites logo">
+        </div>
+    </div>
+    <div id="players-container">
         {{> partials/player-profiles}}
 
     </div>

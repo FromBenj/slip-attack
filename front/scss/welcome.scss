@@ -6,12 +6,38 @@
   width: 100%;
   min-height: 100vh;
   padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
 }
 
+#welcome-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+  border: solid #a1a1a121 7px;
+  padding: 1rem;
+  background: white;
+  width: 50%;
+  min-width: 200px;
+  max-width: 600px;
+}
+
+
 #players-container {
+  margin: 4rem 0 1.5rem 0;
+  height: 60%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#header-attack-img, #header-fries-img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+#players-grid {
   width: 80%;
   display: grid;
   gap: 15px;

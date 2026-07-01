@@ -1,9 +1,6 @@
-import { DatabaseSync } from 'node:sqlite';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import Database from 'better-sqlite3';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const db = new DatabaseSync(path.join(__dirname, '..', 'game.db'));
+const db = new Database('./game.db');
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS players
@@ -18,12 +15,17 @@ db.exec(`
 db.exec(`
     CREATE TABLE IF NOT EXISTS questions (
         id         INTEGER PRIMARY KEY AUTOINCREMENT,
-        title      TEXT,
+        title      TEXT UNIQUE,
         answer     TEXT,
         difficulty INTEGER
     )
 `);
 
-
+db.exec(`
+    CREATE TABLE IF NOT EXISTS songs (
+        id         INTEGER PRIMARY KEY AUTOINCREMENT,
+        link      TEXT UNIQUE
+    )
+`);
 
 export default db;

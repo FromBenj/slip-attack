@@ -1,0 +1,24 @@
+.plyr {
+  min-width: 50px;
+  border-radius: 100%;
+}
+
+.plyr__controls {
+  height: 50px;
+  width: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.plyr__controls {
+  height: 35px;
+  width: 35px;
+}
+
+#player-button {
+  background-color: white;
+  border-radius: 100%;
+  padding: 0.2rem;
+  border: none;
+}

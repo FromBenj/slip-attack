@@ -1,4 +1,5 @@
 @use "../node_modules/bootstrap/scss/bootstrap";
+@use "../node_modules/plyr/dist/plyr.css";
 @use "scss/fonts";
 @use "scss/global";
 @use "scss/welcome";
@@ -6,3 +7,4 @@
 @use "scss/defeat-victory";
 @use "scss/footer";
 @use "scss/header";
+@use "scss/music";

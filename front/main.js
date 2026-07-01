@@ -5,15 +5,17 @@ import {submitSolution} from "./js/submission.js";
 import {globalSetup} from "./js/global.js";
 import {choosePlayer} from "./js/welcome.js";
 import {askNewQues} from "./js/game.js";
+import setMusicPlyr from "./js/music.js";
 
 const welcome = document.getElementById("welcome-page");
 const game = document.getElementById("game-page");
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
     if (welcome) {
         choosePlayer();
     }
     if (game) {
+        await setMusicPlyr();
         rotateFries();
         globalSetup();
         guessInputsRender();

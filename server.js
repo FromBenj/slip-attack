@@ -1,5 +1,7 @@
 import express from "express";
 import session from 'express-session';
+import db from "./db/db.js";
+import BetterSqliteStore from 'better-sqlite3-session-store';
 import path from "node:path";
 import setRoutes from "./back/config/routes.js";
 import dotenv from "dotenv";
@@ -11,6 +13,7 @@ if (process.env.NODE_ENV !== 'production') {
 }
 
 const app = express();
+const Store = BetterSqliteStore(session);
 
 app.use(express.json());
 app.use(express.static(path.join(root, 'dist')));
@@ -19,6 +22,7 @@ mustacheConfig(app, root);
 
 app.set('trust proxy', 1);
 app.use(session({
+    store: new Store({client: db}),
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,

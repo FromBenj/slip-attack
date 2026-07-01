@@ -35,6 +35,7 @@ export default function setRoutes(app) {
             mainScript: process.env.MAIN_SCRIPT,
             mainStyles: process.env.MAIN_STYLES,
             title: questions.current?.title ?? "",
+            difficulty: questions.current?.difficulty ?? "",
             inputs: questions.current?.answer?.split('') ?? [],
             player: req.session.player,
             lives: Array(req.session.lives).fill('') ?? [],

@@ -21,9 +21,19 @@
             <h1 id="title" class="bagel-font text-center">Attaque de slips</h1>
             <h4 id="tagline" class="bagel-font text-center">Protège tes frites !</h4>
         </div>
-        <div class="d-flex justify-content-end align-items-center">
-            <div id="score" class="px-2 bagel-font h4 m-0">{{player.score}}</div>
-            <img id="trophy" class="px-2" src="/images/game/trophy.png" alt="Trophy">
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="d-flex justify-content-end align-items-center">
+                <div id="score" class="px-2 bagel-font h4 m-0">{{player.score}}</div>
+                <img id="trophy" class="px-2" src="/images/game/trophy.png" alt="Trophy">
+            </div>
+            <div class="d-flex justify-content-end align-items-center">
+                <div id="difficulty" class="px-2 bagel-font h4 m-0">{{difficulty}}</div>
+                <img id="shield" class="px-2" src="/images/game/shield.png" alt="Difficulty shield">
+            </div>
+            <audio id="music-player" controls></audio>
+            <button id="player-button">
+                <img id="headphones" src="/images/website/headphones.png" alt="Music button">
+            </button>
         </div>
     </div>
     <div id="game-body">

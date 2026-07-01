@@ -1,44 +1,57 @@
 import db from "../db.js";
 import players from "./players.js";
 import questions from "./questions.js";
+import getSongs from "./songs.js";
+
+let newPlayers = 0;
+let newQuestions = 0;
+let newSongs = 0;
 
 const insertPlayer = db.prepare(`
-  INSERT OR IGNORE INTO players (name, avatar, score) VALUES (@name, @avatar, @score)
+    INSERT OR IGNORE INTO players (name, avatar, score)
+    VALUES (@name, @avatar, @score)
 `);
 const insertQuestion = db.prepare(`
-  INSERT OR REPLACE INTO questions (title, answer, difficulty) VALUES (@title, @answer, @difficulty)
+    INSERT OR
+    iGNORE INTO questions (title, answer, difficulty)
+    VALUES (@title, @answer, @difficulty)
 `);
 
-function updatePlayers(players) {
-    db.exec('BEGIN');
-    try {
-        for (const player of players) {
-            insertPlayer.run(player);
-        }
-        db.exec('COMMIT');
-    } catch (err) {
-        db.exec('ROLLBACK');
-        throw err;
-    }
-}
+const insertSong = db.prepare(`
+    INSERT OR
+    IGNORE INTO songs (link)
+    VALUES (@link)
+`);
 
-function updateQuestions(questions) {
-    db.exec('BEGIN');
-    try {
-        for (const question of questions) {
-            insertQuestion.run(question);
-        }
-        db.exec('COMMIT');
-    } catch (err) {
-        db.exec('ROLLBACK');
-        throw err;
+const updatePlayers = db.transaction((players) => {
+    for (const player of players) {
+        const p = insertPlayer.run(player);
+        if (!!p.lastInsertRowid) newPlayers++;
     }
-}
+});
+
+const updateQuestions = db.transaction((questions) => {
+    for (const question of questions) {
+        const q = insertQuestion.run(question);
+        console.log(q)
+        if (!!q.lastInsertRowid) newQuestions++;
+    }
+});
+
+const updateSongs = db.transaction((songs) => {
+    for (const song of songs) {
+        const s = insertSong.run(song);
+        if (!!s.lastInsertRowid) newSongs++;
+    }
+});
+
 
 updatePlayers(players);
 updateQuestions(questions);
+const songs = await getSongs();
+updateSongs(songs);
 
 console.log('✅ updated');
-console.log(`${players.length} players and ${questions.length} questions`);
+console.log(`${newPlayers} new players and ${newQuestions} new questions and ${newSongs} new songs`);
 
 db.close();

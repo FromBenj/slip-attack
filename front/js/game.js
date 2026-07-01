@@ -20,10 +20,13 @@ export function setNewQues(btnOpacity = true) {
             if (!data.question || !data.inputs || !data.templates || !data.lives) return;
             question.innerText = "";
             question.innerText = data.question.title;
+
+            const difficulty = document.getElementById("difficulty");
             const guessContainer = document.getElementById("guess-inputs-container");
             const livesContainer = document.getElementById("lives-container");
+            if (!difficulty || !guessContainer || !livesContainer) return;
 
-            if (!guessContainer || !livesContainer) return;
+            difficulty.innerText = data.question.difficulty ?? "";
             guessContainer.innerHTML = "";
             guessContainer.innerHTML = Mustache.render(data.templates.inputs, {
                 inputs: data.inputs,
