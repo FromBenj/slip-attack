@@ -6,11 +6,13 @@ import {globalSetup} from "./js/global.js";
 import {choosePlayer} from "./js/welcome.js";
 import {askNewQues} from "./js/game.js";
 import setMusicPlyr from "./js/music.js";
+import secretCursor from "./js/cursor.js";
 
 const welcome = document.getElementById("welcome-page");
 const game = document.getElementById("game-page");
 
 document.addEventListener("DOMContentLoaded", async () => {
+    secretCursor();
     if (welcome) {
         choosePlayer();
     }

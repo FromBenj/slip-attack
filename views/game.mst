@@ -14,7 +14,7 @@
 <div id="game-page">
     <div id="header" class="row-cols-4">
         <div class="d-flex justify-content-start align-items-center">
-            <img id="avatar" src="/images/profiles/{{player.avatar}}" alt="Avatar">
+            <img id="avatar" src="/images/avatars/{{player.avatar}}" alt="Avatar">
             <h2 id="player-name" class="bagel-font mb-0 px-4">{{player.name}}</h2>
         </div>
         <div id="title-container">

@@ -8,7 +8,8 @@ let newQuestions = 0;
 let newSongs = 0;
 
 const insertPlayer = db.prepare(`
-    INSERT OR IGNORE INTO players (name, avatar, score)
+    INSERT OR 
+    IGNORE INTO players (name, avatar, score)
     VALUES (@name, @avatar, @score)
 `);
 const insertQuestion = db.prepare(`
@@ -33,7 +34,6 @@ const updatePlayers = db.transaction((players) => {
 const updateQuestions = db.transaction((questions) => {
     for (const question of questions) {
         const q = insertQuestion.run(question);
-        console.log(q)
         if (!!q.lastInsertRowid) newQuestions++;
     }
 });
